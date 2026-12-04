@@ -1,0 +1,205 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RideKaro | Rent Bikes by the Hour</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="nav">
+  <div class="container nav-inner">
+    <a href="#" class="logo" id="logo">Ride<span>Karo</span></a>
+    <nav class="links">
+      <a href="#fleet" class="to-home">Browse Bikes</a>
+      <a href="#how" class="to-home">How it works</a>
+      <a href="#earn" class="to-home">Earn with your bike</a>
+    </nav>
+    <div class="actions">
+      <button id="btn-login" class="btn btn-light">Login / Sign up</button>
+      <div id="user-box" class="hidden">
+        <span id="user-label"></span>
+        <button id="btn-dash" class="btn">Dashboard</button>
+        <button id="btn-logout" class="btn btn-light">Logout</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- PUBLIC SITE -->
+<main id="home">
+  <section class="hero">
+    <div class="container hero-content">
+      <span class="hero-pill">⚡ Instant Hourly Bike Rentals</span>
+      <h1>Bike chahiye? Book karo,<br><span>ghanton ke hisaab se.</span></h1>
+      <p>Bullet, Pulsar, Activa, Shine and more. Rent for 1 hour or a full day, straight from verified local owners. Complimentary helmet included.</p>
+      <div class="hero-cta">
+        <a href="#fleet" class="btn btn-lg to-home">Explore Fleet →</a>
+        <button class="btn btn-glass btn-lg" id="btn-hero-owner">List Your Bike</button>
+      </div>
+      <ul class="points">
+        <li>✅ Pay at pickup (Cash or UPI)</li>
+        <li>🪪 Valid driving licence required</li>
+        <li>⛽ Fuel excluded</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Floating Stats Strip -->
+  <div class="container">
+    <div class="stats-strip">
+      <div class="strip-item">
+        <strong id="stat-total-bikes">8+</strong>
+        <span>Verified Rides</span>
+      </div>
+      <div class="strip-divider"></div>
+      <div class="strip-item">
+        <strong>₹50/hr</strong>
+        <span>Starting Rate</span>
+      </div>
+      <div class="strip-divider"></div>
+      <div class="strip-item">
+        <strong>5 Hubs</strong>
+        <span>Citywide Pickup</span>
+      </div>
+      <div class="strip-divider"></div>
+      <div class="strip-item">
+        <strong>0% Fee</strong>
+        <span>Direct Owner Booking</span>
+      </div>
+    </div>
+  </div>
+
+  <section id="fleet" class="container section">
+    <div class="section-head">
+      <div>
+        <h2>Available bikes near you</h2>
+        <p class="muted">Select a category or book directly for instant owner confirmation.</p>
+      </div>
+      <div id="filters" class="filters"></div>
+    </div>
+    <div id="fleet-grid" class="grid"></div>
+  </section>
+
+  <section id="how" class="how">
+    <div class="container">
+      <div class="section-center">
+        <span class="eyebrow">Simple 3-Step Process</span>
+        <h2>How RideKaro works</h2>
+      </div>
+      <div class="grid steps-grid">
+        <div class="card step-card">
+          <div class="step-num">01</div>
+          <h3>Choose your ride</h3>
+          <p>Browse Cruisers, Sports bikes, Commuters, or Scooters near your pickup hub and select your hours.</p>
+        </div>
+        <div class="card step-card">
+          <div class="step-num">02</div>
+          <h3>Owner confirms</h3>
+          <p>The local bike owner approves your request and unlocks direct contact & exact pickup location.</p>
+        </div>
+        <div class="card step-card">
+          <div class="step-num">03</div>
+          <h3>Ride and return</h3>
+          <p>Show your driving licence, pay at pickup via cash or UPI, enjoy your ride, and return on schedule.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="earn" class="container section">
+    <div class="earn-banner">
+      <div class="earn-text">
+        <span class="eyebrow light">Partner Program</span>
+        <h2>Own a bike? Turn idle hours into extra income.</h2>
+        <p>Your two-wheeler sits parked most of the day. List it on RideKaro in 60 seconds, set your own hourly rate, and approve every rider yourself.</p>
+        <button class="btn btn-dark btn-lg" id="btn-owner">List my bike now →</button>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>© 2026 <strong>RideKaro</strong>. Always wear a helmet and follow traffic rules.</span>
+      <a href="#" id="btn-reset-db">Reset Demo Database</a>
+    </div>
+  </footer>
+</main>
+
+<!-- DASHBOARD -->
+<section id="dashboard" class="container section hidden">
+  <div class="dash-head">
+    <div>
+      <h2 id="dash-title"></h2>
+      <p id="dash-sub" class="muted"></p>
+    </div>
+    <button id="btn-home" class="btn btn-dark">← Back to site</button>
+  </div>
+  <div id="dash-body"></div>
+</section>
+
+<!-- BOOKING MODAL -->
+<div id="booking-modal" class="modal">
+  <div class="modal-box">
+    <button class="close" data-close>×</button>
+    <form id="booking-form">
+      <h3>Book your ride</h3>
+      <label>Bike <select id="b-bike"></select></label>
+      <div class="form-row">
+        <label>Pickup date & time <input id="b-pickup" type="datetime-local" required></label>
+        <label>Hours (1–24) <input id="b-hours" type="number" min="1" max="24" value="3" required></label>
+      </div>
+      <label>Full name <input id="b-name" placeholder="e.g. Amit Singh" required></label>
+      <div class="form-row">
+        <label>Mobile number <input id="b-phone" type="tel" pattern="[6-9][0-9]{9}" placeholder="10-digit number" required></label>
+        <label>Driving licence no. <input id="b-dl" placeholder="BR01 20220012345" required></label>
+      </div>
+      <div class="total">
+        <div class="total-top">
+          <span>Estimated Rent</span>
+          <strong id="b-total"></strong>
+        </div>
+        <span class="muted" id="b-info"></span>
+      </div>
+      <button class="btn btn-lg" type="submit">Send booking request</button>
+    </form>
+    <div id="booking-done" class="hidden">
+      <div class="success-icon">🎉</div>
+      <h3>Booking request sent!</h3>
+      <p id="done-text" class="muted" style="margin-bottom: 20px;"></p>
+      <button class="btn" data-close>Done</button>
+    </div>
+  </div>
+</div>
+
+<!-- LOGIN MODAL -->
+<div id="auth-modal" class="modal">
+  <div class="modal-box">
+    <button class="close" data-close>×</button>
+    <h3>Welcome to RideKaro</h3>
+    <p class="muted">Instant 1-click demo login:</p>
+    <div class="row">
+      <button class="btn btn-dark" data-demo="Renter">Demo Renter</button>
+      <button class="btn btn-dark" data-demo="Owner">Demo Owner</button>
+    </div>
+    <div class="divider"><span>or sign in with email</span></div>
+    <form id="auth-form">
+      <label>I want to
+        <select id="a-role"><option value="Renter">Rent a bike</option><option value="Owner">Rent out my bike</option></select>
+      </label>
+      <label>Name (for new accounts) <input id="a-name" placeholder="Your full name"></label>
+      <label>Email <input id="a-email" type="email" placeholder="you@example.com" required></label>
+      <button class="btn btn-lg" type="submit">Continue</button>
+    </form>
+  </div>
+</div>
+
+<div id="toast" class="toast hidden"></div>
+<script src="script.js"></script>
+</body>
+</html>
